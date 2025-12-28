@@ -1,0 +1,8 @@
+{
+  "name": "greendev-monorepo",
+  "private": true,
+  "scripts": {
+    "render-build": "npm ci --prefix backend && npm ci --prefix frontend && npm run build --prefix frontend && node scripts/copy-frontend.js",
+    "start": "node backend/src/index.js"
+  }
+}

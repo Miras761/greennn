@@ -1,0 +1,32 @@
+services:
+  # Backend API (Express)
+  - type: web
+    name: greendev-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: node src/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: UPLOAD_MAX_MB
+        value: "80"
+      # Optional: set this after you attach a Render Disk (paid plans only)
+      # - key: PERSIST_DIR
+      #   value: /var/data/greendev
+
+  # Frontend (Vite static site)
+  - type: web
+    name: greendev-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      # IMPORTANT: After the API service is created, set this to your API URL:
+      # Example: https://greendev-api.onrender.com
+      - key: VITE_API_BASE
+        value: https://REPLACE_ME.onrender.com
